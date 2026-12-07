@@ -242,7 +242,8 @@ export default function Leaderboard({ weapons }: LeaderboardProps) {
   const [sortMode, setSortMode]             = useState<SortMode>("kills");
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>(null);
 
-  const tracked = weapons.filter((w) => w.killCount !== undefined && w.killCount !== null);
+  // Only weapons that actually have kills are ranked (0-kill weapons are left out)
+  const tracked = weapons.filter((w) => (w.killCount ?? 0) > 0);
   const ranked  = applyFiltersAndSort(tracked, sortMode, categoryFilter);
   const top     = ranked.slice(0, 5);
   const rest    = ranked.slice(5);

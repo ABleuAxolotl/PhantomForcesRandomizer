@@ -3,7 +3,6 @@ import { Zap, RotateCcw } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -41,7 +40,6 @@ export default function KillCount({ weapons, prefill, onAddKillCount, onResetAll
     weaponName: "",
     killCount: "",
   });
-  const [allowNoKillCount, setAllowNoKillCount] = useState(true);
   const [isPrefillHighlighted, setIsPrefillHighlighted] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
   const killCountInputRef = useRef<HTMLInputElement>(null);
@@ -52,7 +50,6 @@ export default function KillCount({ weapons, prefill, onAddKillCount, onResetAll
   useEffect(() => {
     const savedCategory        = localStorage.getItem("killCountCategory");
     const savedSubCategory     = localStorage.getItem("killCountSubCategory");
-    const savedAllowNoKillCount = localStorage.getItem("killCountAllowNo");
     const savedWeaponName      = localStorage.getItem("killCountWeaponName");
     const savedKillCount       = localStorage.getItem("killCountKillCount");
 
@@ -63,7 +60,6 @@ export default function KillCount({ weapons, prefill, onAddKillCount, onResetAll
       weaponName: savedWeaponName ?? current.weaponName,
       killCount: savedKillCount ?? current.killCount,
     }));
-    if (savedAllowNoKillCount !== null) setAllowNoKillCount(savedAllowNoKillCount === "true");
   }, []);
 
   // Persist selections whenever they change (outside of submit)
@@ -75,10 +71,6 @@ export default function KillCount({ weapons, prefill, onAddKillCount, onResetAll
     if (killCount) localStorage.setItem("killCountKillCount", killCount);
     else localStorage.removeItem("killCountKillCount");
   }, [category, subCategory, weaponName, killCount]);
-
-  useEffect(() => {
-    localStorage.setItem("killCountAllowNo", allowNoKillCount.toString());
-  }, [allowNoKillCount]);
 
   // Prefill from weapon cards, history, or generated loadouts
   useEffect(() => {
@@ -130,14 +122,10 @@ export default function KillCount({ weapons, prefill, onAddKillCount, onResetAll
       return;
     }
 
-    const killCountValue = form.killCount === "" ? null : parseInt(form.killCount);
+    // Empty kill count means 0
+    const killCountValue = form.killCount === "" ? 0 : parseInt(form.killCount);
 
-    if (!allowNoKillCount && killCountValue === null) {
-      toast({ title: "Error", description: "No Kill Count weapons are disabled", variant: "destructive" });
-      return;
-    }
-
-    if (killCountValue !== null && isNaN(killCountValue)) {
+    if (isNaN(killCountValue) || killCountValue < 0) {
       toast({ title: "Error", description: "Please enter a valid kill count", variant: "destructive" });
       return;
     }
@@ -151,7 +139,7 @@ export default function KillCount({ weapons, prefill, onAddKillCount, onResetAll
 
     toast({
       title: "Success",
-      description: `${form.weaponName} updated — ${killCountValue !== null ? `${killCountValue} kills` : "No Kill Count"}`,
+      description: `${form.weaponName} updated — ${killCountValue} kills`,
     });
 
     setForm((current) => ({ ...current, weaponName: "", killCount: "" }));
@@ -240,25 +228,15 @@ export default function KillCount({ weapons, prefill, onAddKillCount, onResetAll
         </div>
 
         <div className="space-y-2">
-          <Label>Kill Count (leave empty for No Kill Count)</Label>
+          <Label>Kill Count (defaults to 0)</Label>
           <Input
             type="number"
-            placeholder="Enter kill count"
+            placeholder="0"
             value={killCount}
             ref={killCountInputRef}
             onChange={(e) => setForm((current) => ({ ...current, killCount: e.target.value }))}
             min="0"
             data-testid="input-kill-count"
-          />
-        </div>
-
-        <div className="flex items-center justify-between">
-          <Label htmlFor="no-kill-switch">Allow No Kill Count Weapons</Label>
-          <Switch
-            id="no-kill-switch"
-            checked={allowNoKillCount}
-            onCheckedChange={setAllowNoKillCount}
-            data-testid="switch-allow-no-kill"
           />
         </div>
 

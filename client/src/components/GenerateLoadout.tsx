@@ -95,12 +95,10 @@ export default function GenerateLoadout({ weapons, currentRank, unlockedWeapons,
     if (exclude && pool.length > 1) pool = pool.filter((w) => w.id !== exclude);
     if (pool.length === 0) return null;
     if (generateByLowestKills) {
-      const withKills = pool.filter((w) => w.killCount != null);
-      if (withKills.length > 0) {
-        const minKills = Math.min(...withKills.map((w) => w.killCount as number));
-        const ties = withKills.filter((w) => w.killCount === minKills);
-        return ties[Math.floor(Math.random() * ties.length)];
-      }
+      // A weapon with no kill count yet is treated as having 0 kills
+      const minKills = Math.min(...pool.map((w) => w.killCount ?? 0));
+      const ties = pool.filter((w) => (w.killCount ?? 0) === minKills);
+      return ties[Math.floor(Math.random() * ties.length)];
     }
     return pool[Math.floor(Math.random() * pool.length)];
   };
@@ -226,14 +224,10 @@ export default function GenerateLoadout({ weapons, currentRank, unlockedWeapons,
     let weapon: Weapon | null = null;
     if (generateByLowestKills) {
       const pool = weapons.filter((w) => w.isSelected && !isLocked(w) && selectedCategories.has(w.category as Category));
-      const withKills = pool.filter((w) => w.killCount != null);
-      if (withKills.length > 0) {
-        const minKills = Math.min(...withKills.map((w) => w.killCount as number));
-        const ties = withKills.filter((w) => w.killCount === minKills);
-        weapon = ties[Math.floor(Math.random() * ties.length)];
-      } else {
-        weapon = pool[Math.floor(Math.random() * pool.length)] ?? null;
-      }
+      // A weapon with no kill count yet is treated as having 0 kills
+      const minKills = Math.min(...pool.map((w) => w.killCount ?? 0));
+      const ties = pool.filter((w) => (w.killCount ?? 0) === minKills);
+      weapon = ties.length > 0 ? ties[Math.floor(Math.random() * ties.length)] : null;
     } else {
       const randomCategory = selected[Math.floor(Math.random() * selected.length)];
       weapon = getRandomWeapon(randomCategory);

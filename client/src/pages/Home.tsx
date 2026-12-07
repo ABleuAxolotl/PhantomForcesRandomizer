@@ -15,6 +15,10 @@ import { Card } from "@/components/ui/card";
 import { type Weapon, type Category, type SubCategory, subCategories } from "@shared/weaponSchema";
 import { initialWeapons, mergeDefaultWeapons } from "@/lib/weaponData";
 
+// Every weapon starts at 0 kills (never "no kill count")
+const withZeroKills = (list: Weapon[]): Weapon[] =>
+  list.map((w) => ({ ...w, killCount: w.killCount ?? 0 }));
+
 type MainTab = "play" | "weapons" | "setup";
 const MAIN_TABS: MainTab[] = ["play", "weapons", "setup"];
 
@@ -53,9 +57,9 @@ export default function Home() {
         }
         return w;
       });
-      setWeapons(mergeDefaultWeapons(sanitized));
+      setWeapons(withZeroKills(mergeDefaultWeapons(sanitized)));
     } else {
-      setWeapons(initialWeapons);
+      setWeapons(withZeroKills(initialWeapons));
     }
 
     const savedRank = localStorage.getItem("currentRank");
@@ -83,7 +87,7 @@ export default function Home() {
 
   // --- Stats ---
   const selectedCount = weapons.filter((w) => w.isSelected).length;
-  const weaponsWithKills = weapons.filter((w) => w.killCount !== undefined && w.killCount !== null);
+  const weaponsWithKills = weapons.filter((w) => (w.killCount ?? 0) > 0);
   const totalKills = weaponsWithKills.reduce((sum, w) => sum + (w.killCount ?? 0), 0);
   const avgKills = weaponsWithKills.length > 0 ? Math.round(totalKills / weaponsWithKills.length) : 0;
 
@@ -98,7 +102,7 @@ export default function Home() {
 
   const handleEditWeapon = (weaponId: string, name: string, rank: number | null, killCount: number | null) => {
     setWeapons((prev) =>
-      prev.map((w) => w.id === weaponId ? { ...w, name, rank, killCount } : w)
+      prev.map((w) => w.id === weaponId ? { ...w, name, rank, killCount: killCount ?? 0 } : w)
     );
   };
 
@@ -188,7 +192,7 @@ export default function Home() {
         w.name === newWeapon.name &&
         w.category === newWeapon.category &&
         w.subCategory === (newWeapon.subCategory as any)
-          ? { ...w, killCount: newWeapon.killCount }
+          ? { ...w, killCount: newWeapon.killCount ?? 0 }
           : w
       )
     );
@@ -205,21 +209,14 @@ export default function Home() {
 
   const handleResetAllKills = () => {
     setWeapons((prev) =>
-      prev.map((w) => ({
-        ...w,
-        killCount:
-          w.category === "Primary" || w.category === "Secondary"
-            ? 0
-            : w.killCount !== undefined
-            ? null
-            : undefined,
-      }))
+      prev.map((w) => ({ ...w, killCount: 0 }))
     );
   };
 
   const handleLoadDefaults = () => {
-    setWeapons(initialWeapons);
-    localStorage.setItem("weapons", JSON.stringify(initialWeapons));
+    const defaults = withZeroKills(initialWeapons);
+    setWeapons(defaults);
+    localStorage.setItem("weapons", JSON.stringify(defaults));
   };
 
   // --- Export ---
@@ -251,7 +248,7 @@ export default function Home() {
           ...w,
           subCategory: w.subCategory || (subCategories[w.category]?.[0] as SubCategory),
         }));
-        setWeapons(sanitized);
+        setWeapons(withZeroKills(sanitized));
       } catch {
         alert("Invalid file — could not import weapons.");
       }
