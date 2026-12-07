@@ -1,0 +1,842 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LIGHT MODE */
+:root {
+  --button-outline: rgba(0,0,0, .10);
+  --badge-outline: rgba(0,0,0, .05);
+
+  /* Automatic computation of border around primary / danger buttons */
+  --opaque-button-border-intensity: -8; /* In terms of percentages */
+
+  /* Backgrounds applied on top of other backgrounds when hovered/active */
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .08);
+
+  --background: 0 0% 98%;
+
+  --foreground: 220 10% 15%;
+
+  --border: 220 8% 88%;
+
+  --card: 220 5% 96%;
+
+  --card-foreground: 220 10% 15%;
+
+  --card-border: 220 8% 91%;
+
+  --sidebar: 220 5% 94%;
+
+  --sidebar-foreground: 220 10% 15%;
+
+  --sidebar-border: 220 8% 89%;
+
+  --sidebar-primary: 220 80% 45%;
+
+  --sidebar-primary-foreground: 220 80% 98%;
+
+  --sidebar-accent: 220 12% 88%;
+
+  --sidebar-accent-foreground: 220 10% 20%;
+
+  --sidebar-ring: 220 80% 50%;
+
+  --popover: 220 8% 92%;
+
+  --popover-foreground: 220 10% 15%;
+
+  --popover-border: 220 8% 87%;
+
+  --primary: 220 80% 35%;
+
+  --primary-foreground: 220 80% 98%;
+
+  --secondary: 220 8% 86%;
+
+  --secondary-foreground: 220 10% 18%;
+
+  --muted: 220 10% 90%;
+
+  --muted-foreground: 220 8% 35%;
+
+  --accent: 220 15% 88%;
+
+  --accent-foreground: 220 10% 20%;
+
+  --destructive: 0 75% 40%;
+
+  --destructive-foreground: 0 0% 98%;
+
+  --input: 220 10% 70%;
+  --ring: 220 80% 50%;
+  --chart-1: 220 80% 40%;
+  --chart-2: 280 75% 45%;
+  --chart-3: 180 85% 40%;
+  --chart-4: 25 90% 45%;
+  --chart-5: 320 85% 50%;
+
+  --font-sans: Inter, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: .5rem; /* 8px */
+  --shadow-2xs: 0px 2px 0px 0px hsl(220 10% 10% / 0.05);
+  --shadow-xs: 0px 2px 0px 0px hsl(220 10% 10% / 0.08);
+  --shadow-sm: 0px 2px 0px 0px hsl(220 10% 10% / 0.05), 0px 1px 2px -1px hsl(220 10% 10% / 0.08);
+  --shadow: 0px 2px 0px 0px hsl(220 10% 10% / 0.05), 0px 1px 2px -1px hsl(220 10% 10% / 0.10);
+  --shadow-md: 0px 2px 0px 0px hsl(220 10% 10% / 0.05), 0px 2px 4px -1px hsl(220 10% 10% / 0.12);
+  --shadow-lg: 0px 2px 0px 0px hsl(220 10% 10% / 0.05), 0px 4px 6px -1px hsl(220 10% 10% / 0.15);
+  --shadow-xl: 0px 2px 0px 0px hsl(220 10% 10% / 0.05), 0px 8px 10px -1px hsl(220 10% 10% / 0.18);
+  --shadow-2xl: 0px 2px 0px 0px hsl(220 10% 10% / 0.25);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  /* Automatically computed borders - intensity can be controlled by the user by the --opaque-button-border-intensity setting */
+
+  /* Fallback for older browsers */
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+.dark {
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
+
+  --opaque-button-border-intensity: 9;  /* In terms of percentages */
+
+  /* Backgrounds applied on top of other backgrounds when hovered/active */
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
+
+  --background: 228 28% 7%;
+
+  --foreground: 220 25% 94%;
+
+  --border: 224 22% 19%;
+
+  --card: 226 25% 11%;
+
+  --card-foreground: 220 25% 94%;
+
+  --card-border: 224 22% 18%;
+
+  --sidebar: 220 12% 10%;
+
+  --sidebar-foreground: 220 5% 92%;
+
+  --sidebar-border: 220 12% 14%;
+
+  --sidebar-primary: 220 80% 55%;
+
+  --sidebar-primary-foreground: 220 10% 10%;
+
+  --sidebar-accent: 220 10% 15%;
+
+  --sidebar-accent-foreground: 220 5% 90%;
+
+  --sidebar-ring: 220 80% 60%;
+
+  --popover: 220 10% 15%;
+
+  --popover-foreground: 220 5% 92%;
+
+  --popover-border: 220 10% 19%;
+
+  --primary: 266 83% 66%;
+
+  --primary-foreground: 230 28% 7%;
+
+  --secondary: 226 22% 16%;
+
+  --secondary-foreground: 220 25% 94%;
+
+  --muted: 226 20% 17%;
+
+  --muted-foreground: 220 14% 67%;
+
+  --accent: 224 24% 19%;
+
+  --accent-foreground: 220 25% 94%;
+
+  --destructive: 0 75% 35%;
+
+  --destructive-foreground: 0 0% 98%;
+
+  --input: 224 18% 28%;
+  --ring: 266 83% 66%;
+  --chart-1: 220 80% 65%;
+  --chart-2: 280 75% 70%;
+  --chart-3: 180 85% 60%;
+  --chart-4: 25 90% 65%;
+  --chart-5: 320 85% 70%;
+
+  --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.15);
+  --shadow-xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.20);
+  --shadow-sm: 0px 2px 0px 0px hsl(0 0% 0% / 0.15), 0px 1px 2px -1px hsl(0 0% 0% / 0.25);
+  --shadow: 0px 2px 0px 0px hsl(0 0% 0% / 0.15), 0px 1px 2px -1px hsl(0 0% 0% / 0.30);
+  --shadow-md: 0px 2px 0px 0px hsl(0 0% 0% / 0.15), 0px 2px 4px -1px hsl(0 0% 0% / 0.35);
+  --shadow-lg: 0px 2px 0px 0px hsl(0 0% 0% / 0.15), 0px 4px 6px -1px hsl(0 0% 0% / 0.40);
+  --shadow-xl: 0px 2px 0px 0px hsl(0 0% 0% / 0.15), 0px 8px 10px -1px hsl(0 0% 0% / 0.45);
+  --shadow-2xl: 0px 2px 0px 0px hsl(0 0% 0% / 0.50);
+
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Phantom Forces command-center skin */
+body {
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 12% -10%, hsl(267 70% 24% / 0.28), transparent 32rem),
+    radial-gradient(circle at 88% 8%, hsl(190 85% 24% / 0.16), transparent 30rem),
+    hsl(var(--background));
+}
+
+button,
+input,
+[role="combobox"] {
+  font-family: "Rajdhani", sans-serif;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: clamp(1rem, 2.5vw, 2.5rem) clamp(1rem, 4vw, 4.5rem) 1.5rem;
+}
+
+.app-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  background-image:
+    linear-gradient(hsl(224 35% 50% / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(224 35% 50% / 0.07) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: linear-gradient(to bottom, black, transparent 74%);
+}
+
+.app-container {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1440px);
+  margin: 0 auto;
+}
+
+.app-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0.25rem 0 1.35rem;
+  border-bottom: 1px solid hsl(var(--border) / 0.72);
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 3.15rem;
+  height: 3.15rem;
+  color: hsl(190 92% 70%);
+  border: 1px solid hsl(190 92% 70% / 0.6);
+  border-radius: 0.8rem;
+  background: linear-gradient(145deg, hsl(190 92% 70% / 0.16), hsl(266 83% 66% / 0.17));
+  box-shadow: 0 0 28px hsl(190 92% 70% / 0.16), inset 0 0 18px hsl(266 83% 66% / 0.12);
+}
+
+.eyebrow,
+.section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: hsl(190 92% 70%);
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.section-kicker span {
+  color: hsl(220 14% 55%);
+  font-weight: 600;
+}
+
+.status-dot,
+.pulse-dot {
+  display: inline-block;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: hsl(153 82% 58%);
+  box-shadow: 0 0 10px hsl(153 82% 58% / 0.85);
+}
+
+.pulse-dot {
+  width: 0.35rem;
+  height: 0.35rem;
+}
+
+.brand-title {
+  margin-top: 0.18rem;
+  color: hsl(var(--foreground));
+  font-family: "Rajdhani", sans-serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 0.92;
+}
+
+.brand-title span {
+  color: hsl(190 92% 70%);
+  text-shadow: 0 0 22px hsl(190 92% 70% / 0.3);
+}
+
+.brand-subtitle {
+  margin-top: 0.4rem;
+  color: hsl(var(--muted-foreground));
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.brand-divider {
+  margin: 0 0.45rem;
+  color: hsl(266 83% 66%);
+}
+
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: hsl(var(--muted-foreground));
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.67rem;
+  letter-spacing: 0.13em;
+}
+
+.header-status svg {
+  color: hsl(153 82% 58%);
+}
+
+.header-status b {
+  color: hsl(153 82% 58%);
+  font-weight: 700;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-buttons button {
+  border-color: hsl(var(--border) / 0.9);
+  background: hsl(var(--card) / 0.62);
+  color: hsl(var(--muted-foreground));
+}
+
+.action-buttons button:hover {
+  color: hsl(var(--foreground));
+  border-color: hsl(190 92% 70% / 0.55);
+  background: hsl(190 92% 70% / 0.08);
+}
+
+.hero-strip {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(2.4rem, 5vw, 4.5rem) 0 clamp(1.7rem, 3vw, 2.5rem);
+}
+
+.hero-strip h2,
+.section-heading h2 {
+  margin-top: 0.45rem;
+  color: hsl(var(--foreground));
+  font-family: "Rajdhani", sans-serif;
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.hero-strip p,
+.section-heading > p {
+  margin-top: 0.25rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.92rem;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.55rem;
+}
+
+.hero-pills span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--card) / 0.58);
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.stats-grid,
+.surface-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.shadcn-card {
+  border-color: hsl(var(--card-border) / 0.9);
+  background:
+    linear-gradient(145deg, hsl(226 27% 14% / 0.98), hsl(226 25% 9% / 0.98));
+  box-shadow: 0 14px 35px hsl(230 45% 3% / 0.2), inset 0 1px 0 hsl(220 30% 100% / 0.035);
+}
+
+.stat-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 5.6rem;
+  overflow: hidden;
+  padding: 1rem 1.1rem !important;
+}
+
+.stat-icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid currentColor;
+  border-radius: 0.65rem;
+  background: currentColor;
+  color: hsl(190 92% 70%);
+  background: hsl(190 92% 70% / 0.08);
+}
+
+.stat-copy {
+  min-width: 0;
+}
+
+.stat-value {
+  color: hsl(var(--foreground));
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat-label {
+  margin-top: 0.35rem;
+  color: hsl(var(--muted-foreground));
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.stat-sheen {
+  position: absolute;
+  right: -1.5rem;
+  bottom: -2rem;
+  width: 7rem;
+  height: 5rem;
+  border-radius: 50%;
+  background: hsl(190 92% 70% / 0.11);
+  filter: blur(18px);
+}
+
+.stat-violet .stat-icon { color: hsl(266 83% 72%); }
+.stat-violet .stat-sheen { background: hsl(266 83% 66% / 0.14); }
+.stat-pink .stat-icon { color: hsl(326 88% 70%); }
+.stat-pink .stat-sheen { background: hsl(326 88% 70% / 0.13); }
+.stat-amber .stat-icon { color: hsl(40 95% 65%); }
+.stat-amber .stat-sheen { background: hsl(40 95% 65% / 0.12); }
+
+.page-section {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.section-heading > p {
+  max-width: 28rem;
+  margin-bottom: 0.25rem;
+  text-align: right;
+}
+
+.surface-grid {
+  align-items: start;
+  gap: 1rem;
+}
+
+.surface-grid > div > .shadcn-card {
+  height: 100%;
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: left;
+}
+
+.empty-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid hsl(190 92% 70% / 0.45);
+  border-radius: 0.8rem;
+  color: hsl(190 92% 70%);
+  background: hsl(190 92% 70% / 0.08);
+}
+
+.empty-state button {
+  margin-left: 1rem;
+}
+
+.primary-tabs {
+  height: auto;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.8rem;
+  background: hsl(226 25% 9% / 0.78);
+}
+
+.primary-tabs [role="tab"] {
+  min-height: 2.65rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  color: hsl(var(--muted-foreground));
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: all 160ms ease;
+}
+
+.primary-tabs [role="tab"]:hover {
+  color: hsl(var(--foreground));
+  background: hsl(var(--accent) / 0.65);
+}
+
+.primary-tabs [role="tab"][data-state="active"] {
+  border-color: hsl(266 83% 66% / 0.45);
+  color: hsl(var(--foreground));
+  background: linear-gradient(135deg, hsl(266 83% 66% / 0.2), hsl(190 92% 70% / 0.08));
+  box-shadow: 0 0 18px hsl(266 83% 66% / 0.12);
+}
+
+.tab-panel {
+  margin-top: 1rem;
+}
+
+.main-tabs {
+  margin-top: 1.25rem;
+}
+
+.main-tabs [role="tab"] {
+  min-height: 3rem;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.main-panel {
+  margin-top: 0;
+}
+
+.main-panel > .page-section {
+  margin-top: 2rem;
+}
+
+.main-stats {
+  margin-top: 1rem;
+}
+
+.stack-gap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tab-panel > .shadcn-card {
+  border-color: hsl(var(--border) / 0.88);
+}
+
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 4rem;
+  padding: 1rem 0 0.2rem;
+  border-top: 1px solid hsl(var(--border) / 0.65);
+  color: hsl(var(--muted-foreground));
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.app-footer span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: hsl(153 82% 58%);
+}
+
+@media (max-width: 800px) {
+  .app-header,
+  .hero-strip,
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header-actions,
+  .hero-pills {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section-heading > p {
+    margin-top: 0.35rem;
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 0.9rem 0.8rem 1rem;
+  }
+
+  .brand-title {
+    font-size: 2rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.65rem;
+    letter-spacing: 0.13em;
+  }
+
+  .surface-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .action-buttons {
+    width: 100%;
+  }
+
+  .action-buttons button {
+    flex: 1;
+  }
+
+  .empty-state {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .empty-state button {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .primary-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .app-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/**
+ * Using the elevate system.
+ * Automatic contrast adjustment.
+ *
+ * <element className="hover-elevate" />
+ * <element className="active-elevate-2" />
+ *
+ * // Using the tailwind utility when a data attribute is "on"
+ * <element className="toggle-elevate data-[state=on]:toggle-elevated" />
+ * // Or manually controlling the toggle state
+ * <element className="toggle-elevate toggle-elevated" />
+ *
+ * Elevation systems have to handle many states.
+ * - not-hovered, vs. hovered vs. active  (three mutually exclusive states)
+ * - toggled or not
+ * - focused or not (this is not handled with these utilities)
+ *
+ * Even without handling focused or not, this is six possible combinations that
+ * need to be distinguished from eachother visually.
+ */
+@layer utilities {
+
+  /* Hide ugly search cancel button in Chrome until we can style it properly */
+  input[type="search"]::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  /* Placeholder styling for contentEditable div */
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  /* .no-default-hover-elevate/no-default-active-elevate is an escape hatch so consumers of
+   * buttons/badges can remove the automatic brightness adjustment on interactions
+   * and program their own. */
+  .no-default-hover-elevate {}
+
+  .no-default-active-elevate {}
+
+
+  /**
+   * Toggleable backgrounds go behind the content. Hoverable/active goes on top.
+   * This way they can stack/compound. Both will overlap the parent's borders!
+   * So borders will be automatically adjusted both on toggle, and hover/active,
+   * and they will be compounded.
+   */
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    /*border-radius: inherit;   match rounded corners */
+    border-radius: inherit;
+    z-index: -1;
+    /* sits behind content but above backdrop */
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  /* Does not work on elements with overflow:hidden! */
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    /*border-radius: inherit;   match rounded corners */
+    border-radius: inherit;
+    z-index: 999;
+    /* sits in front of content */
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+    inset: -1px;
+  }
+}
