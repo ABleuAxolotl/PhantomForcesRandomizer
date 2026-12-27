@@ -132,13 +132,15 @@ export default function Home() {
     subCategory: string;
     rank: number | null;
     killCount: number | null;
+    exclusive?: boolean;
   }) => {
     const weapon: Weapon = {
       id: Date.now().toString(),
       name: newWeapon.name,
       category: newWeapon.category,
       subCategory: newWeapon.subCategory as any,
-      rank: newWeapon.rank,
+      rank: newWeapon.exclusive ? null : newWeapon.rank,
+      exclusive: newWeapon.exclusive ? true : undefined,
       isCustom: true,
       isSelected: true,
       killCount: newWeapon.killCount ?? 0,
