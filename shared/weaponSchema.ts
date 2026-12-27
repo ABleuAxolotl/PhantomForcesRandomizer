@@ -48,6 +48,8 @@ export interface Weapon {
   killCountGoal?: number | null;
   isCustom?: boolean;
   isSelected?: boolean;
+  /** Exclusive Unlock [E.U.]: only obtainable from cases, so it is never locked by rank */
+  exclusive?: boolean;
 }
 
 export const weaponSchema = z.object({
@@ -60,4 +62,5 @@ export const weaponSchema = z.object({
   killCountGoal: z.number().nullable().optional(),
   isCustom: z.boolean().optional(),
   isSelected: z.boolean().optional(),
+  exclusive: z.boolean().optional(),
 });
