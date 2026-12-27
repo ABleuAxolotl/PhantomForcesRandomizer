@@ -357,6 +357,19 @@ export const initialWeapons: Weapon[] = [
   { id: "ml-frying-pan", name: "FRYING PAN", category: "Melee", subCategory: "ONE HAND BLUNT", rank: 139, isSelected: true },
   { id: "ml-arm-cannon", name: "ARM CANNON", category: "Melee", subCategory: "ONE HAND BLUNT", rank: 162, isSelected: true },
   { id: "ml-starlis-funpost", name: "STARLIS FUNPOST", category: "Melee", subCategory: "ONE HAND BLUNT", rank: 192, isSelected: true },
+
+  { id: "ml-hockey-stick", name: "HOCKEY STICK", category: "Melee", subCategory: "TWO HAND BLUNT", rank: 0, isSelected: true },
+  { id: "ml-sweeper", name: "SWEEPER", category: "Melee", subCategory: "TWO HAND BLUNT", rank: 40, isSelected: true },
+  { id: "ml-baseball-bat", name: "BASEBALL BAT", category: "Melee", subCategory: "TWO HAND BLUNT", rank: 48, isSelected: true },
+  { id: "ml-paddle", name: "PADDLE", category: "Melee", subCategory: "TWO HAND BLUNT", rank: 71, isSelected: true },
+  { id: "ml-cursed-shinai", name: "CURSED SHINAI", category: "Melee", subCategory: "TWO HAND BLUNT", rank: 96, isSelected: true },
+  { id: "ml-banjo", name: "BANJO", category: "Melee", subCategory: "TWO HAND BLUNT", rank: 112, isSelected: true },
+  { id: "ml-stylis-brush", name: "STYLIS BRUSH", category: "Melee", subCategory: "TWO HAND BLUNT", rank: 115, isSelected: true },
+  { id: "ml-kanabo", name: "KANABO", category: "Melee", subCategory: "TWO HAND BLUNT", rank: 116, isSelected: true },
+  { id: "ml-stopper", name: "STOPPER", category: "Melee", subCategory: "TWO HAND BLUNT", rank: 118, isSelected: true },
+  { id: "ml-the-axe", name: "THE AXE", category: "Melee", subCategory: "TWO HAND BLUNT", rank: 129, isSelected: true },
+  { id: "ml-void-staff", name: "VOID STAFF", category: "Melee", subCategory: "TWO HAND BLUNT", rank: 190, isSelected: true },
+  { id: "ml-morning-star", name: "MORNING STAR", category: "Melee", subCategory: "TWO HAND BLUNT", rank: 197, isSelected: true },
 ];
 
 const replacedDefaultWeaponIds = new Set(["3", "5", "6", "8", "15", "16", "18", "22", "24", "37", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50"]);
@@ -379,6 +392,7 @@ export function mergeDefaultWeapons(savedWeapons: Weapon[]): Weapon[] {
       killCount: savedWeapon.killCount,
       killCountGoal: savedWeapon.killCountGoal,
       isCustom: savedWeapon.isCustom ?? defaultWeapon.isCustom,
+      exclusive: defaultWeapon.exclusive,
     }];
   });
 
