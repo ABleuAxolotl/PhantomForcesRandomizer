@@ -20,6 +20,7 @@ interface AnimatingWeapon {
   name: string | null;
   rank: number | null;
   killCount?: number | null;
+  exclusive?: boolean;
 }
 
 const LS_CURRENT_LOADOUT = "currentLoadout";
@@ -87,7 +88,7 @@ export default function GenerateLoadout({ weapons, currentRank, unlockedWeapons,
   };
 
   const isLocked = (w: Weapon) =>
-    currentRank !== null && w.rank !== null && w.rank > currentRank && !unlockedWeapons.has(w.id);
+    !w.exclusive && currentRank !== null && w.rank !== null && w.rank > currentRank && !unlockedWeapons.has(w.id);
 
   const getRandomWeapon = (category?: Category, exclude?: string): Weapon | null => {
     let pool = weapons.filter((w) => w.isSelected && !isLocked(w));
@@ -169,6 +170,7 @@ export default function GenerateLoadout({ weapons, currentRank, unlockedWeapons,
         name: targetWeapon.name,
         rank: targetWeapon.rank,
         killCount: targetWeapon.killCount,
+        exclusive: targetWeapon.exclusive,
       };
       return a;
     });
@@ -264,7 +266,7 @@ export default function GenerateLoadout({ weapons, currentRank, unlockedWeapons,
     const currentAsAnimating: AnimatingWeapon[] = generatedWeapons.map((w, i) =>
       i === index
         ? { category: null, subCategory: null, name: null, rank: null }
-        : { category: w.category, subCategory: w.subCategory, name: w.name, rank: w.rank, killCount: w.killCount }
+        : { category: w.category, subCategory: w.subCategory, name: w.name, rank: w.rank, killCount: w.killCount, exclusive: w.exclusive }
     );
     setIsAnimating(true);
     setAnimatingWeapons(currentAsAnimating);
@@ -287,6 +289,7 @@ export default function GenerateLoadout({ weapons, currentRank, unlockedWeapons,
         name: w.name,
         rank: w.rank,
         killCount: w.killCount,
+        exclusive: w.exclusive,
       }));
 
   return (
@@ -419,8 +422,8 @@ export default function GenerateLoadout({ weapons, currentRank, unlockedWeapons,
                         className="w-12 h-12 rounded-full border-2 flex items-center justify-center"
                         style={{ borderColor: color, boxShadow: `0 0 10px ${color}40` }}
                       >
-                        <span className="font-rajdhani font-bold text-lg" style={{ color }}>
-                          {weapon.rank !== null ? weapon.rank : "-"}
+                        <span className={`font-rajdhani font-bold ${weapon.exclusive ? "text-xs" : "text-lg"}`} style={{ color }}>
+                          {weapon.exclusive ? "E.U." : weapon.rank !== null ? weapon.rank : "-"}
                         </span>
                       </div>
                       {weapon.killCount != null && (

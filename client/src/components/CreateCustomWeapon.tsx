@@ -22,6 +22,7 @@ interface CreateCustomWeaponProps {
     subCategory: SubCategory;
     rank: number | null;
     killCount: number | null;
+    exclusive: boolean;
   }) => void;
 }
 
@@ -32,12 +33,14 @@ export default function CreateCustomWeapon({ onAddWeapon }: CreateCustomWeaponPr
   const [rank, setRank] = useState("");
   const [killCount, setKillCount] = useState("");
   const [allowNoRank, setAllowNoRank] = useState(true);
+  const [exclusive, setExclusive] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
     const savedCategory       = localStorage.getItem("customWeaponCategory");
     const savedSubCategory    = localStorage.getItem("customWeaponSubCategory");
     const savedAllowNoRank    = localStorage.getItem("customWeaponAllowNoRank");
+    const savedExclusive      = localStorage.getItem("customWeaponExclusive");
     const savedWeaponName     = localStorage.getItem("customWeaponName");
     const savedRank           = localStorage.getItem("customWeaponRank");
     const savedKillCount      = localStorage.getItem("customWeaponKillCount");
@@ -45,6 +48,7 @@ export default function CreateCustomWeapon({ onAddWeapon }: CreateCustomWeaponPr
     if (savedCategory)    setCategory(savedCategory as Category);
     if (savedSubCategory) setSubCategory(savedSubCategory as SubCategory);
     if (savedAllowNoRank !== null) setAllowNoRank(savedAllowNoRank === "true");
+    if (savedExclusive !== null) setExclusive(savedExclusive === "true");
     if (savedWeaponName)  setWeaponName(savedWeaponName);
     if (savedRank)        setRank(savedRank);
     if (savedKillCount)   setKillCount(savedKillCount);
@@ -63,9 +67,10 @@ export default function CreateCustomWeapon({ onAddWeapon }: CreateCustomWeaponPr
       return;
     }
 
-    const rankValue = rank === "" ? null : parseInt(rank);
+    // [E.U.] weapons come from cases, so they have no rank
+    const rankValue = exclusive || rank === "" ? null : parseInt(rank);
 
-    if (!allowNoRank && rankValue === null) {
+    if (!exclusive && !allowNoRank && rankValue === null) {
       toast({ title: "Error", description: "No Rank weapons are disabled", variant: "destructive" });
       return;
     }
@@ -82,19 +87,20 @@ export default function CreateCustomWeapon({ onAddWeapon }: CreateCustomWeaponPr
       return;
     }
 
-    onAddWeapon({ name: weaponName, category, subCategory, rank: rankValue, killCount: killCountValue });
+    onAddWeapon({ name: weaponName, category, subCategory, rank: rankValue, killCount: killCountValue, exclusive });
 
     // Persist current form state (keep fields populated)
     localStorage.setItem("customWeaponCategory",    category);
     localStorage.setItem("customWeaponSubCategory", subCategory);
     localStorage.setItem("customWeaponAllowNoRank", allowNoRank.toString());
+    localStorage.setItem("customWeaponExclusive",   exclusive.toString());
     localStorage.setItem("customWeaponName",        weaponName);
     localStorage.setItem("customWeaponRank",        rank);
     localStorage.setItem("customWeaponKillCount",   killCount);
 
     toast({
       title: "Success",
-      description: `${weaponName} ${rankValue !== null ? `(Rank ${rankValue})` : "(No Rank)"} — ${killCountValue} kills — added!`,
+      description: `${weaponName} ${exclusive ? "[E.U.]" : rankValue !== null ? `(Rank ${rankValue})` : "(No Rank)"} — ${killCountValue} kills — added!`,
     });
 
     setWeaponName("");
@@ -160,7 +166,8 @@ export default function CreateCustomWeapon({ onAddWeapon }: CreateCustomWeaponPr
           <Label>Rank (leave empty for No Rank)</Label>
           <Input
             type="number"
-            placeholder="Enter rank"
+            placeholder={exclusive ? "E.U. weapons have no rank" : "Enter rank"}
+            disabled={exclusive}
             value={rank}
             onChange={(e) => setRank(e.target.value)}
             min="0"
@@ -187,6 +194,22 @@ export default function CreateCustomWeapon({ onAddWeapon }: CreateCustomWeaponPr
             checked={allowNoRank}
             onCheckedChange={setAllowNoRank}
             data-testid="switch-allow-no-rank"
+          />
+        </div>
+
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <Label htmlFor="exclusive-switch">Exclusive Unlock [E.U.]</Label>
+            <p className="text-xs text-muted-foreground">Case-only weapon, never locked by rank</p>
+          </div>
+          <Switch
+            id="exclusive-switch"
+            checked={exclusive}
+            onCheckedChange={(v) => {
+              setExclusive(v);
+              if (v) setRank("");
+            }}
+            data-testid="switch-exclusive-unlock"
           />
         </div>
 

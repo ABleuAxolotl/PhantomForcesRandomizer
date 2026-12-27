@@ -144,8 +144,8 @@ export default function WeaponCard({
               }}
               data-testid={`text-rank-${weapon.id}`}
             >
-              <span className="font-rajdhani font-bold text-base" style={{ color }}>
-                {weapon.rank !== null ? weapon.rank : "-"}
+              <span className={`font-rajdhani font-bold ${weapon.exclusive ? "text-[10px]" : "text-base"}`} style={{ color }}>
+                {weapon.exclusive ? "E.U." : weapon.rank !== null ? weapon.rank : "-"}
               </span>
             </div>
             {weapon.killCount !== undefined && weapon.killCount !== null && (

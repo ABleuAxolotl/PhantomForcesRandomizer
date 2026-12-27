@@ -142,8 +142,8 @@ export default function History({ onSelectWeapon }: HistoryProps) {
                             boxShadow: `0 0 10px ${color}40`,
                           }}
                         >
-                          <span className="font-rajdhani font-bold text-base" style={{ color }}>
-                            {weapon.rank !== null ? weapon.rank : "-"}
+                          <span className={`font-rajdhani font-bold ${weapon.exclusive ? "text-[10px]" : "text-base"}`} style={{ color }}>
+                            {weapon.exclusive ? "E.U." : weapon.rank !== null ? weapon.rank : "-"}
                           </span>
                         </div>
                       </div>

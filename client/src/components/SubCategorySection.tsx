@@ -48,6 +48,7 @@ export default function SubCategorySection({
   const allSelected = weapons.length > 0 && weapons.every((w) => w.isSelected);
 
   const isWeaponLocked = (weapon: Weapon) => {
+    if (weapon.exclusive) return false; // [E.U.] is never locked by rank
     if (currentRank === null) return false;
     if (weapon.rank === null) return false;
     if (unlockedWeapons.has(weapon.id)) return false;

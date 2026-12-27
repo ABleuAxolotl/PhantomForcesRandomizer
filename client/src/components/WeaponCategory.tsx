@@ -78,8 +78,8 @@ export default function WeaponCategory({
       let valB: number | string;
 
       if (sortField === "rank") {
-        valA = a.rank ?? -1;
-        valB = b.rank ?? -1;
+        valA = a.exclusive ? Number.MAX_SAFE_INTEGER : a.rank ?? -1;
+        valB = b.exclusive ? Number.MAX_SAFE_INTEGER : b.rank ?? -1;
       } else if (sortField === "name") {
         valA = a.name.toLowerCase();
         valB = b.name.toLowerCase();
